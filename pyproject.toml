@@ -1,0 +1,43 @@
+[project]
+name = "indictax"
+version = "0.1.0"
+description = "Does 4-bit quantization cost Hindi and Bengali more than English? Paired evals of local models."
+readme = "README.md"
+authors = [
+    { name = "Neelabho" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[project.scripts]
+indictax-run = "indictax.run:main"
+indictax-analyze = "indictax.analyze:main"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E741"]  # single-letter L for option letters
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E501"]  # prose templates
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
