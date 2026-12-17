@@ -9,8 +9,8 @@ Small open models are usually run locally at 4-bit (Q4_K_M), and they are mostly
 ## Findings
 
 <!-- findings:start -->
-1. **The language gap is large; the 4-bit gap is not.** Across 7 model variants, asking the same question in Bengali instead of English costs **18 points** on average (Hindi: 16). Every gap's 95% interval excludes zero. Going from 8-bit to 4-bit (gemma3 1B, qwen3 1.7B) moved accuracy by at most 2.9 points (qwen3 1.7B, Hindi), and no 4-bit-vs-8-bit difference is distinguishable from noise at 342 questions. For these models, choosing the model matters far more for Indian languages than choosing the bit-width.
-2. **The tokenizer goes with the gap.** gemma3's tokenizer needs about 1.2× English's tokens for a Bengali question; qwen3's needs 4.6×. qwen3 loses 22 points in Bengali; gemma3 loses 12. llama3.2 sits in between for Hindi (2.4×) but is the most expensive for Bengali (5.4×). That is a correlation across three model families, not a controlled experiment.
+1. **The language gap is large; the 4-bit gap is not.** Across 9 model variants, asking the same question in Bengali instead of English costs **18 points** on average (Hindi: 15). Every gap's 95% interval excludes zero. Going from 8-bit to 4-bit (gemma3 1B, qwen3 1.7B, llama3.2 3B, gemma3 4B) moved accuracy by at most 2.9 points (qwen3 1.7B, Hindi), and no 4-bit-vs-8-bit difference is distinguishable from noise at 342 questions. For these models, choosing the model matters far more for Indian languages than choosing the bit-width.
+2. **The tokenizer goes with the gap.** gemma3's tokenizer needs about 1.2× English's tokens for a Bengali question; qwen3's needs 4.6×. qwen3 loses 22 points in Bengali; gemma3 loses 13. llama3.2 sits in between for Hindi (2.4×) but is the most expensive for Bengali (5.4×). That is a correlation across three model families, not a controlled experiment.
 3. **Bigger English scores don't carry over evenly.** qwen3:8b has the best English score (76%), but in Bengali it is only 9 points ahead of the half-size gemma3:4b.
 <!-- findings:end -->
 
@@ -24,13 +24,17 @@ Small open models are usually run locally at 4-bit (Q4_K_M), and they are mostly
 | `qwen3:1.7b` | 60.5 | 36.5 | 38.0 | 24.0 [18.1, 30.1] | 22.5 [15.8, 28.9] | 4.12× | 4.65× |
 | `qwen3:1.7b-q8_0` | 61.1 | 39.5 | 38.9 | 21.6 [15.2, 28.1] | 22.2 [15.8, 28.7] | 4.12× | 4.65× |
 | `llama3.2:3b` | 62.3 | 44.7 | 40.6 | 17.5 [12.0, 23.1] | 21.6 [16.1, 27.2] | 2.38× | 5.41× |
-| `gemma3:4b` | 62.0 | 48.5 | 45.3 | 13.5 [7.9, 19.3] | 16.7 [10.8, 22.5] | 1.26× | 1.18× |
+| `llama3.2:3b-instruct-q8_0` | 59.6 | 44.4 | 41.2 | 15.2 [9.4, 20.8] | 18.4 [12.6, 24.3] | 2.38× | 5.41× |
+| `gemma3:4b` | 62.0 | 48.5 | 45.3 | 13.5 [7.9, 19.0] | 16.7 [10.8, 22.5] | 1.26× | 1.18× |
+| `gemma3:4b-it-q8_0` | 61.7 | 47.4 | 45.6 | 14.3 [8.8, 19.9] | 16.1 [10.5, 21.9] | 1.26× | 1.18× |
 | `qwen3:8b` | 76.0 | 55.0 | 54.7 | 21.1 [15.8, 26.3] | 21.3 [15.8, 26.9] | 4.12× | 4.65× |
 
 | model pair | quant tax English | quant tax Hindi | quant tax Bengali |
 |---|---|---|---|
 | gemma3 1B (q8 − q4) | 2.0 [-2.0, 6.1] | 2.0 [-2.0, 6.1] | 1.2 [-3.5, 5.8] |
 | qwen3 1.7B (q8 − q4) | 0.6 [-2.6, 3.8] | 2.9 [-1.5, 7.3] | 0.9 [-3.2, 5.0] |
+| llama3.2 3B (q8 − q4) | -2.6 [-5.9, 0.6] | -0.3 [-4.1, 3.5] | 0.6 [-2.9, 4.1] |
+| gemma3 4B (q8 − q4) | -0.3 [-2.9, 2.3] | -1.2 [-4.7, 2.3] | 0.3 [-3.2, 3.8] |
 <!-- results:end -->
 
 *Gaps are English minus the other language, in accuracy points, with 95% paired bootstrap intervals. Quant tax is 8-bit minus 4-bit accuracy on identical questions; `*` marks intervals that exclude zero. Token ratios count only the question and its options, with the chat template and the shared English instruction removed.*
